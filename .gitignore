@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated data (recreate with `make seed`)
+data/*.db
+data/*.db-journal
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Grading files
+grading/repos/
+grading/results/
+
+# Student repo clone and previews, managed by make publish / make export
+.publish/
