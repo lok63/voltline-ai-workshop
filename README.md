@@ -4,8 +4,191 @@ You've just joined the AI team at **Voltline**, an electronics retailer with sho
 Greece and the UK. Support is drowning in tickets. Your job: build the AI assistant that
 triages tickets, looks up orders, opens tickets, issues refunds and does it **safely**.
 
-Every exercise adds a capability to the same assistant, the way you would build it on a
-real client project. Each one comes with tests. **You're done when the tests pass.**
+**New here? Follow [Getting started](#getting-started) from step 1 to step 5, in order.**
+
+## Getting started
+
+### What you need
+
+| | What | Notes |
+|---|---|---|
+| 💻 | **macOS, Linux, or Windows with WSL (Ubuntu)** | **On Windows, run every command in the Ubuntu terminal, not PowerShell.** Keep the project in your Ubuntu home folder (`~`), not under `/mnt/c`. |
+| 🧰 | **git**, **make** and **[uv](https://docs.astral.sh/uv/getting-started/installation/)** | On Windows, install them **inside Ubuntu**. |
+| 🐍 | **Python 3.12 or newer** | If you don't have it, uv normally downloads it for you in step 3. |
+| 🐙 | **A [GitHub](https://github.com/signup) account** | For your own copy of the project and your submissions. |
+| 🔑 | **An [Anthropic API key](https://console.anthropic.com/settings/keys) with credit** | API use is billed separately from a Claude subscription. Set a spending limit. One full live test run of exercise 01 usually costs about $0.01-$0.03. |
+| 🔍 | **A [Langfuse](https://cloud.langfuse.com) account and project** | To see what your AI is doing. You can use Langfuse Cloud or [run it yourself with Docker](https://langfuse.com/self-hosting/deployment/docker-compose). |
+
+### Step 1: install the tools
+
+Using a company computer? Check that you're allowed to use these tools, accounts and API keys on it,
+and follow your company's installation instructions instead.
+
+**Windows:** open PowerShell as an administrator, run `wsl --install -d Ubuntu`, and restart if asked.
+Then open **Ubuntu** and follow the Ubuntu instructions.
+
+**Ubuntu (including WSL):**
+
+```bash
+sudo apt update && sudo apt install -y git make curl
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**macOS:**
+
+```bash
+xcode-select --install                             # git and make (skip this if you have them)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**Close and reopen your terminal**, then check that each command shows a version number:
+
+```bash
+git --version
+make --version
+uv --version
+```
+
+If this is your first time using Git here, tell it who you are. **Your name and email are saved in every
+commit**, and everyone can see them if your repo is public. To keep your email private, use the no-reply
+address from your [GitHub email settings](https://github.com/settings/emails):
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your-email"
+```
+
+### Step 2: create your own copy
+
+You'll work in **your own copy** of this repo. Public or private is **your choice**: it makes no
+difference to your score or reviews.
+
+| | Private repo | Public fork |
+|---|---|---|
+| Who sees your work | only people you invite | everyone, as soon as you push |
+| Good for | learning without an audience | your portfolio |
+| Can you switch later? | yes, you can publish it when you like | no: a fork of a public repo can't be made private, and work you've pushed may stay accessible even if you delete it |
+
+Not sure? **Start with a private repo.** If you go public, other trainees can see your work before the
+deadline. Either way, **never commit API keys**. Git ignores `.env`, but not keys pasted into code.
+
+Choose **one** option. You'll need to sign in to GitHub to push your work. If Git asks for a password,
+use a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token),
+because your GitHub password won't work. Treat the token like a password.
+
+<details>
+<summary><strong>Option A: private repo (recommended)</strong></summary>
+
+1. **Create an empty repo on GitHub first. The commands below don't create it for you.** Open
+   [github.com/new](https://github.com/new), name it `voltline-<your-name>` and choose **Private**.
+   Don't add a README, .gitignore or license, then click **Create repository**.
+2. **Download the workshop and connect it to your new repo.** Replace `<your-name>` and
+   `<your-username>` (without the `< >`):
+
+   ```bash
+   cd ~
+   git clone https://github.com/lok63/voltline-ai-workshop.git voltline-<your-name>
+   cd voltline-<your-name>
+   git remote rename origin upstream                 # the workshop repo: only for updates
+   git remote set-url --push upstream DISABLED       # so you can't push there by mistake
+   git remote add origin https://github.com/<your-username>/voltline-<your-name>.git
+   ```
+3. **Upload it to your repo.** You need `-u origin main` the first time; after that, plain `git push`
+   goes to your repo:
+
+   ```bash
+   git push -u origin main
+   ```
+
+</details>
+
+<details>
+<summary><strong>Option B: public fork</strong></summary>
+
+1. Click **Fork** at the top of the [workshop repo](https://github.com/lok63/voltline-ai-workshop) and
+   keep the name `voltline-ai-workshop`.
+2. Download your fork. Replace `<your-username>` (without the `< >`):
+
+   ```bash
+   cd ~
+   git clone https://github.com/<your-username>/voltline-ai-workshop.git
+   cd voltline-ai-workshop
+   git remote add upstream https://github.com/lok63/voltline-ai-workshop.git   # only for updates
+   git remote set-url --push upstream DISABLED       # so you can't push there by mistake
+   ```
+
+</details>
+
+**Then, for both options:** in **your** repo on GitHub, go to **Settings → Collaborators** and add
+**`lok63`**, even if your repo is public. That's how grading finds your work. On personal accounts, this
+also lets your instructor push to your repo, but grading only downloads a copy. Share only **one** repo
+whose name starts with `voltline-`.
+
+<details>
+<summary><strong>If <code>git push</code> fails</strong></summary>
+
+| Error | What to do |
+|---|---|
+| `Repository not found` | Check that you created the repo (step 2, option A) or fork, and that `git remote get-url origin` shows its exact address. If both are right, Git may be signed in to a different GitHub account. To fix the address: `git remote set-url origin <correct-address>` |
+| `'DISABLED' does not appear to be a git repository` | Git tried to push to the workshop repo, which is blocked on purpose. Run `git push -u origin main` to push to **your** repo and make it the default. |
+| `Authentication failed` or `Permission denied` | Check that Git is signed in to the right GitHub account. If you're using a token, check that it hasn't expired and can write to your repo. |
+
+</details>
+
+### Step 3: install the project
+
+Stay in your project folder and run:
+
+```bash
+make setup               # installs the packages and creates the database
+cp .env.example .env     # creates your private settings file
+```
+
+### Step 4: add your keys
+
+Open `.env` in your editor and fill in these values. Don't put quotes or spaces around them:
+
+| Setting | Where to find it |
+|---|---|
+| `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com/settings/keys) |
+| `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` | In your Langfuse project: **Settings → API Keys** |
+| `LANGFUSE_BASE_URL` | Keep `https://cloud.langfuse.com` for the EU. For the US, use `https://us.cloud.langfuse.com`. If you run Langfuse yourself, use its address. |
+
+`.env` starts with a dot, so your file manager may hide it. In VS Code, run `code .env` from this
+folder (on Windows, install the WSL extension first). **Never commit or share `.env`.** Only you and the
+people you invite to your Langfuse project can see your traces there.
+
+### Step 5: check that everything works
+
+```bash
+make check               # makes one tiny, paid call to Haiku and checks Langfuse
+make test ex=01          # free, no API calls
+```
+
+`make check` should end with **`All good!`** and show a ✔ next to Langfuse. `make test ex=01` should end
+with **`6 passed`**, even though you haven't written anything yet.
+
+🎉 **You're ready!** Start with **[exercise 00](exercises/ex00_setup/README.md)**, then continue with
+**[exercise 01](exercises/ex01_ticket_triage/README.md)**.
+
+**Stuck?** Read the full error message, check the step you're on, then ask in the group chat. Include
+your operating system, the command you ran and the error, but **remove any API keys or tokens first**.
+
+## How each week works
+
+| When | What happens |
+|---|---|
+| **Monday** | A new exercise is released. Get it with the update command below. |
+| **Thursday, 23:59 (Cyprus time)** | **Deadline:** [submit your best solution](#how-to-submit). |
+| **Friday** | You get your results privately, and we review the solutions together. |
+
+The group chat will have the exact dates, including any changes for holidays. Please use it to help
+each other during the week, but **don't post complete solutions before the Friday review**.
+
+## The exercises
+
+Every exercise adds a capability to the same assistant, the way you would build it on a real client
+project. Each one comes with tests. **Passing them is the minimum: aim for the best solution you can.**
 
 | # | Exercise | You'll learn |
 |---|---|---|
@@ -15,34 +198,16 @@ real client project. Each one comes with tests. **You're done when the tests pas
 | 03 | Tool hooks & approvals *(coming Mon 21 Dec)* | before/after tool hooks, PII redaction, human-in-the-loop with `interrupt` |
 | 04+ | coming next | guardrails, context management, debugging with Langfuse, RAG |
 
-## Setup
+## Working on an exercise
 
-First create your own copy of this repo: see [How to submit](#how-to-submit), step 1. You also need
-Python 3.12+ and [uv](https://docs.astral.sh/uv/).
-
-**On Windows, use Ubuntu (WSL)** with `git`, `make` and `uv` installed there. Run every command in
-Ubuntu, and keep the project in your Ubuntu home folder (`~`), not under `/mnt/c`. The `make`
-commands aren't set up for PowerShell.
+Run these commands from your project folder, replacing `01` with the exercise number:
 
 ```bash
-make setup               # install dependencies + create data/voltline.db
-cp .env.example .env     # then add your ANTHROPIC_API_KEY and your own Langfuse keys (see below)
-make check               # verifies the key, both models and Langfuse
-```
-
-**Langfuse:** create your own free project at [cloud.langfuse.com](https://cloud.langfuse.com) (or
-[run it locally with Docker](https://langfuse.com/self-hosting/deployment/docker-compose)) and put
-its keys in `.env`. It's your personal tracing workspace: only you see your traces. To get help,
-share your screen or a trace link.
-
-## How you work
-
-```bash
-make test ex=02          # free offline tests: no API calls, run them as often as you like
-make test-live ex=02     # all tests, including live ones against the real model (costs a few cents);
+make test ex=01          # free offline tests: no API calls, run them as often as you like
+make test-live ex=01     # all tests, including live ones against the real model (costs a few cents);
                          # ex01 also shows your score, tokens and cost (its README explains the cost)
-make app                 # chat with your agent in the Streamlit playground
 make format              # auto-format your code with black
+make app                 # chat with your agent in the playground (from exercise 02)
 ```
 
 - **Offline tests** check your code's logic with a scripted fake model and the database.
@@ -62,75 +227,19 @@ make format              # auto-format your code with black
 - Keep function names and signatures as given; the tests import them.
 - Never commit your `.env`.
 
-## How to submit
+## Get each new exercise
 
-You work in **your own copy** of this repo on GitHub. Public or private is **your choice**: it makes
-no difference to your score or reviews.
-
-| | Private repo | Public fork |
-|---|---|---|
-| Who sees your work | only people you invite | everyone, as soon as you push |
-| Good for | learning without an audience | your portfolio |
-| Can you switch later? | yes, you can publish it when you like | no: a fork of a public repo can't be made private, and work you've pushed may stay accessible even if you delete it |
-
-Not sure? Start private. If you go public, other trainees can see your work before the deadline.
-Either way, **never commit API keys**. Git ignores `.env`, but not keys pasted into code.
-
-### 1. Set up your copy (once)
-
-**Option A: private repo**
-
-1. **Create an empty repo on GitHub first. The commands below don't create it for you.** Open
-   [github.com/new](https://github.com/new), name it `voltline-<your-name>` and choose **Private**.
-   Don't add a README, .gitignore or license, then click **Create repository**.
-2. **Download the workshop and connect it to your new repo.** Replace `<your-name>` and
-   `<your-username>`:
-
-   ```bash
-   git clone https://github.com/lok63/voltline-ai-workshop.git voltline-<your-name>
-   cd voltline-<your-name>
-   git remote rename origin upstream                 # the workshop repo: only for updates
-   git remote set-url --push upstream DISABLED       # so you can't push there by mistake
-   git remote add origin https://github.com/<your-username>/voltline-<your-name>.git
-   ```
-3. **Upload it to your repo.** You need `-u origin main` the first time; after that, plain `git push`
-   goes to your repo:
-
-   ```bash
-   git push -u origin main
-   ```
-
-**Option B: public fork.** Click **Fork** on the workshop repo's GitHub page and keep the name
-`voltline-ai-workshop`. Then:
-
-```bash
-git clone https://github.com/<your-username>/voltline-ai-workshop.git
-cd voltline-ai-workshop
-git remote add upstream https://github.com/lok63/voltline-ai-workshop.git
-git remote set-url --push upstream DISABLED
-```
-
-**Both:** in **your** repo, go to Settings → Collaborators and add **`lok63`**, even if it's public:
-that's how grading finds it. On personal accounts, this also lets your instructor push to it, but
-grading only downloads a copy. Share only **one** repo whose name starts with `voltline-`. Then
-continue with [Setup](#setup).
-
-**If `git push` fails:**
-
-| Error | What to do |
-|---|---|
-| `Repository not found` | Check that you created the repo (option A, step 1) or fork, and that `git remote get-url origin` shows its exact address. If both are right, Git may be signed in to a different GitHub account. To fix the address: `git remote set-url origin <correct-address>` |
-| `'DISABLED' does not appear to be a git repository` | Git tried to push to the workshop repo, which is blocked on purpose. Run `git push -u origin main` to push to **your** repo and make it the default. |
-
-### 2. Get each new exercise
-
-Commit your work first, then:
+First commit your work (`git add exercises` and `git commit -m "my work"`). Then run:
 
 ```bash
 git pull --no-rebase --no-edit upstream main
+make setup               # installs any new packages and recreates the practice database
 ```
 
-### 3. Submit (before Sunday 23:59)
+## How to submit
+
+**Submit before Thursday at 23:59 (Cyprus time).** Run these commands from your project folder. For
+other exercises, replace `01` with the exercise number everywhere:
 
 ```bash
 git add exercises
@@ -139,7 +248,10 @@ git tag ex01-final
 git push origin main ex01-final
 ```
 
-Your instructor grades exactly the tagged commit on **hidden** tickets and sends you your score
+If Git says `nothing to commit`, your work is already saved: continue with `git tag`. **Check your repo
+on GitHub** to make sure your latest code and the `ex01-final` tag are there.
+
+Your instructor grades exactly the tagged commit on **hidden** tests and sends you your results
 privately. Changed something before the deadline? Commit it, then move the tag:
 
 ```bash

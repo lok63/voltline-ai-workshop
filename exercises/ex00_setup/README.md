@@ -4,8 +4,8 @@
 
 ## Tasks
 
-1. Follow the setup in the [root README](../../README.md): create your own Langfuse project, fill in
-   `.env`, and run `make check` until it's all green.
+1. Complete all the steps in [Getting started](../../README.md#getting-started), until `make check`
+   says `All good!` and shows a ✔ next to Langfuse.
 2. Read `voltline/models.py`. All model access goes through `get_model()`, which
    always uses Claude Haiku.
 3. Implement `ask()` in `hello.py`: send `SYSTEM_PROMPT` plus the question to the model and
