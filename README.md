@@ -178,12 +178,17 @@ your operating system, the command you ran and the error, but **remove any API k
 
 | When | What happens |
 |---|---|
-| **Monday** | A new exercise is released. Get it with the update command below. |
-| **Thursday, 23:59 (Cyprus time)** | **Deadline:** [submit your best solution](#how-to-submit). |
-| **Friday** | You get your results privately, and we review the solutions together. |
+| **Monday** | You get your results for last week's exercise privately in the morning. In the **review meeting**, we go through the solutions, and the next exercise is released. Get it with the [update command](#get-each-new-exercise). |
+| **During the week** | Work on the exercise and help each other in the group chat. |
+| **Sunday, 23:59 (Cyprus time)** | **Deadline:** [submit your best solution](#how-to-submit). |
 
-The group chat will have the exact dates, including any changes for holidays. Please use it to help
-each other during the week, but **don't post complete solutions before the Friday review**.
+**The first week is different.** Exercises 00 and 01 are released at the kick-off on **Friday
+11 December**, and they're due on **Sunday 20 December**. There's no meeting on Monday 14 December, so
+the first review is on **Monday 21 December**.
+
+The exercises are being developed as the programme runs, so **the plan may change slightly**. The
+group chat will have the exact dates, including any changes for the holidays. Please use it to help
+each other during the week, but **don't post complete solutions before the Monday review**.
 
 ## The exercises
 
@@ -194,9 +199,9 @@ project. Each one comes with tests. **Passing them is the minimum: aim for the b
 |---|---|---|
 | 00 | [Setup](exercises/ex00_setup/README.md) | env & secrets, model factory, your first Langfuse trace |
 | 01 | [Ticket triage](exercises/ex01_ticket_triage/README.md) | prompt engineering, consistent and valid output, evaluating against a labelled set |
-| 02 | Tool-calling agent *(coming Mon 14 Dec)* | LangChain tools, tool descriptions, LangGraph agent loop, memory |
-| 03 | Tool hooks & approvals *(coming Mon 21 Dec)* | before/after tool hooks, PII redaction, human-in-the-loop with `interrupt` |
-| 04+ | coming next | guardrails, context management, debugging with Langfuse, RAG |
+| 02 | Tool-calling agent *(coming Mon 21 Dec)* | LangChain tools, tool descriptions, LangGraph agent loop, memory |
+| 03 | Tool hooks & approvals *(coming Mon 4 Jan)* | before/after tool hooks, PII redaction, human-in-the-loop with `interrupt` |
+| 04+ | coming next | guardrails and agent architecture (node, tool, hook or prompt?), context management, RAG |
 
 ## Working on an exercise
 
@@ -238,7 +243,7 @@ make setup               # installs any new packages and recreates the practice 
 
 ## How to submit
 
-**Submit before Thursday at 23:59 (Cyprus time).** Run these commands from your project folder. For
+**Submit before Sunday at 23:59 (Cyprus time).** Run these commands from your project folder. For
 other exercises, replace `01` with the exercise number everywhere:
 
 ```bash
